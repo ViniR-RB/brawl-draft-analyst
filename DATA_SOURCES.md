@@ -1,0 +1,22 @@
+# Estratégia de fontes e coleta
+
+## Fonte inicial
+
+O corpus inicial será construído a partir de VODs oficiais de torneios profissionais. A API oficial da Supercell e battle logs podem complementar metadados, mas não são considerados suficientes para bans e ordem completa do draft.
+
+## Protocolo de anotação
+
+1. Selecionar uma amostra de VODs oficiais.
+2. Fazer duas anotações independentes por partida.
+3. Registrar bans, picks, ordem, mapa, modo, patch, resultado, timestamp e URL.
+4. Conferir cada registro contra o timestamp do VOD.
+5. Resolver divergências por reconciliação e registrar `confidence`.
+6. Medir concordância antes de ampliar o corpus.
+
+## Requisitos de publicação
+
+Cada linha do dataset precisa preservar a evidência de origem. Não misturar partidas sem patch conhecido no conjunto principal. A coleta automatizada deve ser um adaptador substituível, pois a cobertura de drafts completos em APIs públicas é incerta.
+
+## Próximo passo
+
+Coletar manualmente uma amostra piloto e validar o schema antes de treinar o primeiro modelo real.

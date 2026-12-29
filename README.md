@@ -101,3 +101,5 @@ A divisão de treino e teste deve respeitar o tempo: patches antigos treinam e p
 - recomendações com drafts incompletos;
 - mistura indiscriminada de patches;
 - otimização por popularidade sem relação com vitória.
+
+DATA_SOURCES.md
