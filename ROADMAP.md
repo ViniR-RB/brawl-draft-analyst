@@ -87,3 +87,14 @@ Próximo incremento de implementação:
 6. primeiro modelo ML;
 7. endpoint de recomendação com modelo;
 8. CI e validação Docker.
+
+## Checklist de fechamento do primeiro ciclo
+
+- [ ] Persistir catálogo em SQLite.
+- [ ] Importar CSV/JSON de drafts anotados.
+- [ ] Gerar features canônicas do draft.
+- [ ] Coletar e revisar 20-50 drafts profissionais reais.
+- [ ] Importar buffs/nerfs oficiais.
+- [ ] Treinar e avaliar modelo temporal.
+- [ ] Servir modelo versionado na API.
+- [ ] Executar CI, Docker e health checks.
