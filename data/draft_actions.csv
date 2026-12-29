@@ -1,0 +1,9 @@
+match_id,action_number,team,action_type,position,brawler
+fixture-001,1,A,ban,,Mortis
+fixture-001,2,B,ban,,Edgar
+fixture-001,3,A,pick,first,Gene
+fixture-001,4,B,pick,first,Fang
+fixture-001,5,A,pick,mid,Max
+fixture-001,6,B,pick,mid,Cordelius
+fixture-001,7,A,pick,last,Gale
+fixture-001,8,B,pick,last,Shelly
