@@ -1,0 +1,7 @@
+match_id,mode,map,patch,position,brawler,result
+fixture-001,knockout,Canal Grande,fixture,first,Gene,win
+fixture-002,knockout,Canal Grande,fixture,first,Gene,loss
+fixture-003,knockout,Canal Grande,fixture,first,Gale,win
+fixture-004,knockout,Canal Grande,fixture,first,Gale,loss
+fixture-005,knockout,Canal Grande,fixture,last,Gale,win
+fixture-006,knockout,Canal Grande,fixture,last,Gale,win
