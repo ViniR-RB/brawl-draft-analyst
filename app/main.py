@@ -43,6 +43,18 @@ class RecommendationResponse(BaseModel):
     recommendations: list[Recommendation] = Field(min_length=1)
 
 
+class SourceMatch(BaseModel):
+    source_match_id: str = Field(min_length=1)
+    tournament_id: str = Field(min_length=1)
+    series_id: str | None = None
+    phase: str | None = None
+    team_a: str | None = None
+    team_b: str | None = None
+    vod_url: str = Field(min_length=1)
+    vod_timestamp: str | None = None
+    status: Literal["pending", "annotating", "reviewed", "rejected"] = "pending"
+
+
 def load_matches() -> list[MatchRow]:
     if not DATA.exists():
         return []
@@ -73,6 +85,7 @@ def recommend(req: DraftRequest, rows: list[MatchRow]) -> list[Recommendation]:
 def create_app(rows: list[MatchRow] | None = None) -> FastAPI:
     api = FastAPI(title="Brawl Draft Analyst API", version="0.1.0")
     dataset = load_matches() if rows is None else rows
+    catalog: dict[str, SourceMatch] = {}
 
     @api.get("/health")
     def health() -> dict[str, int | str]:
@@ -81,6 +94,17 @@ def create_app(rows: list[MatchRow] | None = None) -> FastAPI:
     @api.post("/v1/recommendations", response_model=RecommendationResponse)
     def recommendations(req: DraftRequest) -> RecommendationResponse:
         return RecommendationResponse(model_version="baseline-v0.1", recommendations=recommend(req, dataset))
+
+    @api.post("/v1/source-matches", response_model=SourceMatch, status_code=201)
+    def create_source_match(match: SourceMatch) -> SourceMatch:
+        if match.source_match_id in catalog:
+            raise HTTPException(409, "source match already exists")
+        catalog[match.source_match_id] = match
+        return match
+
+    @api.get("/v1/source-matches", response_model=list[SourceMatch])
+    def list_source_matches(status: Literal["pending", "annotating", "reviewed", "rejected"] | None = None) -> list[SourceMatch]:
+        return [match for match in catalog.values() if status is None or match.status == status]
 
     return api
 
