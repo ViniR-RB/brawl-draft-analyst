@@ -72,3 +72,18 @@ A arquitetura deve usar adaptadores de fonte, pois cada torneio pode expor metad
 ## Critério de pronto do primeiro ciclo
 
 O primeiro ciclo estará pronto quando um draft profissional catalogado no portal puder ser importado, validado, transformado em features e consultado pela API com recomendação versionada e métricas reproduzíveis.
+
+## Portal Maestri e execução atual
+
+O Maestri pode ser usado para navegação assistida quando houver necessidade de acessar Liquipedia, YouTube, páginas oficiais ou start.gg. O portal não substitui a validação das anotações no VOD.
+
+Próximo incremento de implementação:
+
+1. portal mínimo de catálogo;
+2. importador CSV/JSON;
+3. dataset profissional piloto;
+4. balance changes;
+5. features e baseline real;
+6. primeiro modelo ML;
+7. endpoint de recomendação com modelo;
+8. CI e validação Docker.
