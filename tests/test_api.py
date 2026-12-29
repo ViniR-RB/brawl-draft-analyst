@@ -7,7 +7,7 @@ def test_health():
     assert client.get("/health").json()["status"] == "ok"
 
 def test_recommendation_ranks_and_blocks_picks():
-    response = client.post("/v1/recommendations", json={"mode":"knockout","map":"Canal Grande","patch":"fixture","bans":[],"ally_picks":[],"enemy_picks":[],"position":"first"})
+    response = client.post("/v1/recommendations", json={"map":"Canal Grande","first_pick_team":"A","my_team":"A","position":"first","mode":"knockout","patch":"fixture","bans":[],"ally_picks":[],"enemy_picks":[]})
     assert response.status_code == 200
     body = response.json()
     assert body["model_version"] == "baseline-v0.1"

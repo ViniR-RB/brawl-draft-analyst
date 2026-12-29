@@ -24,13 +24,15 @@ class MatchRow(TypedDict):
 
 
 class DraftRequest(BaseModel):
-    mode: str = Field(min_length=1)
     map: str = Field(min_length=1)
-    patch: str = Field(min_length=1)
+    first_pick_team: Literal["A", "B"]
+    my_team: Literal["A", "B"]
+    position: Literal["first", "mid", "last"]
     bans: list[str] = Field(default_factory=list)
     ally_picks: list[str] = Field(default_factory=list)
     enemy_picks: list[str] = Field(default_factory=list)
-    position: Literal["first", "mid", "last"]
+    mode: str = Field(default="unknown", min_length=1)
+    patch: str = Field(default="current", min_length=1)
 
 
 class Recommendation(BaseModel):
