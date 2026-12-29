@@ -20,3 +20,9 @@ Cada linha do dataset precisa preservar a evidência de origem. Não misturar pa
 ## Próximo passo
 
 Coletar manualmente uma amostra piloto e validar o schema antes de treinar o primeiro modelo real.
+
+## Portal de descoberta
+
+A combinação inicial recomendada é Liquipedia para índice de torneios e séries, YouTube oficial para VODs e páginas oficiais para confirmação. `start.gg` pode complementar brackets quando o evento estiver hospedado lá, via Developer Portal, mas requer autenticação e depende do organizador. PandaScore, Toornament e Battlefy ficam como integrações futuras até confirmar cobertura de Brawl Stars.
+
+A API oficial da Supercell não é tratada como fonte de esports, brackets ou VODs. Ela pode complementar dados do jogo, mas não substitui a anotação do draft.
