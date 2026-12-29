@@ -7,6 +7,8 @@ from typing import Literal, TypedDict
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from .catalog import list_source_matches as db_list_source_matches, save_source_match
+from .models import SourceMatch
 
 DATA = Path(__file__).parents[1] / "data" / "matches.csv"
 
@@ -43,18 +45,6 @@ class RecommendationResponse(BaseModel):
     recommendations: list[Recommendation] = Field(min_length=1)
 
 
-class SourceMatch(BaseModel):
-    source_match_id: str = Field(min_length=1)
-    tournament_id: str = Field(min_length=1)
-    series_id: str | None = None
-    phase: str | None = None
-    team_a: str | None = None
-    team_b: str | None = None
-    vod_url: str = Field(min_length=1)
-    vod_timestamp: str | None = None
-    status: Literal["pending", "annotating", "reviewed", "rejected"] = "pending"
-
-
 def load_matches() -> list[MatchRow]:
     if not DATA.exists():
         return []
@@ -82,7 +72,7 @@ def recommend(req: DraftRequest, rows: list[MatchRow]) -> list[Recommendation]:
     return sorted(ranked, key=lambda item: item.win_probability, reverse=True)[:5]
 
 
-def create_app(rows: list[MatchRow] | None = None) -> FastAPI:
+def create_app(rows: list[MatchRow] | None = None, database: str | Path | None = None) -> FastAPI:
     api = FastAPI(title="Brawl Draft Analyst API", version="0.1.0")
     dataset = load_matches() if rows is None else rows
     catalog: dict[str, SourceMatch] = {}
@@ -97,6 +87,11 @@ def create_app(rows: list[MatchRow] | None = None) -> FastAPI:
 
     @api.post("/v1/source-matches", response_model=SourceMatch, status_code=201)
     def create_source_match(match: SourceMatch) -> SourceMatch:
+        if database is not None:
+            try:
+                return save_source_match(match, database)
+            except ValueError as error:
+                raise HTTPException(409, str(error)) from error
         if match.source_match_id in catalog:
             raise HTTPException(409, "source match already exists")
         catalog[match.source_match_id] = match
@@ -104,6 +99,8 @@ def create_app(rows: list[MatchRow] | None = None) -> FastAPI:
 
     @api.get("/v1/source-matches", response_model=list[SourceMatch])
     def list_source_matches(status: Literal["pending", "annotating", "reviewed", "rejected"] | None = None) -> list[SourceMatch]:
+        if database is not None:
+            return db_list_source_matches(status=status, database=database)
         return [match for match in catalog.values() if status is None or match.status == status]
 
     return api
