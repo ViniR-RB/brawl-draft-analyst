@@ -25,3 +25,7 @@ O usuário joga competitivo e usará um app mobile sobre o fluxo do jogo. A expe
 - mistura indiscriminada de patches;
 - otimização por popularidade sem relação com vitória;
 - automação de decisões dentro do jogo.
+
+## Status da PR
+
+Esta branch contém o briefing inicial do MVP validado na sessão de grill-me.
