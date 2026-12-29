@@ -107,3 +107,5 @@ DATA_SOURCES.md
 ## Dataset normalizado
 
 O schema canônico está em `data/schema.sql`. O pipeline separa `matches`, `draft_actions` e `balance_changes`, preservando VOD, timestamp, fonte, confiança da anotação e vigência de buffs/nerfs. `app/dataset.py` rejeita drafts incompletos antes do treinamento.
+
+python -m app.seed
