@@ -123,3 +123,7 @@ pre-commit run --all-files
 ## Draft 2-2-1-1
 
 `POST /v1/recommendations` calcula o próximo turno automaticamente. O request recebe `map`, `first_pick_team` (`my_team` ou `enemy`), `my_team_picks`, `enemy_picks` e `bans`. A ordem é dois picks do primeiro time, dois do segundo, depois um last pick de cada time.
+
+## Finalização do fluxo
+
+A ordem do draft é testada para os dois lados que começam. O serviço de importação valida CSV/JSON antes da persistência. O ciclo seguinte deve alimentar o banco com drafts profissionais reais e treinar o modelo temporal.
