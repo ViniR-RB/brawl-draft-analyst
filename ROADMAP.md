@@ -102,3 +102,27 @@ Próximo incremento de implementação:
 ## Fila inicial de VODs
 
 A fila inicial está em `data/source_matches_seed.csv`. Os registros foram adicionados como `pending`, sem inventar times ou drafts. A anotação só deve avançar após conferência visual do VOD.
+
+## Estado após validação de referências
+
+Concluído nesta PR:
+
+- [x] API de recomendação com draft 2-2-1-1.
+- [x] Catálogo de fontes persistente em SQLite.
+- [x] Importação de fila de VODs.
+- [x] Endpoint de anotação completa.
+- [x] Persistência de `matches` e `draft_actions`.
+- [x] Validação contra brawlers, mapas e modos seedados.
+- [x] Testes E2E, CI e pre-commit.
+
+Próximas etapas, nesta ordem:
+
+- [ ] Importar e versionar buffs/nerfs oficiais.
+- [ ] Preencher e revisar drafts profissionais reais.
+- [ ] Gerar features canônicas do draft.
+- [ ] Treinar e avaliar o modelo com split temporal.
+- [ ] Servir o modelo versionado na recomendação.
+- [ ] Validar Docker, health checks e documentação operacional.
+- [ ] Revisar a PR e fazer merge após os checks.
+
+O fixture continua sendo apenas fallback de desenvolvimento. O modelo não deve ser considerado validado enquanto não houver corpus profissional revisado.
