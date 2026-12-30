@@ -3,9 +3,11 @@ import sqlite3
 from pathlib import Path
 from .annotation import DraftAnnotation
 from .catalog import connect
+from .reference_data import validate_annotation_references
 
 def save_annotation(source_match_id: str, annotation: DraftAnnotation, database: str | Path) -> None:
     annotation.validate_draft()
+    validate_annotation_references(annotation, database)
     with connect(database) as db:
         source = db.execute("SELECT 1 FROM source_matches WHERE source_match_id = ?", (source_match_id,)).fetchone()
         if source is None: raise ValueError("source match not found")
