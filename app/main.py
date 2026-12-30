@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from .catalog import list_source_matches as db_list_source_matches, save_source_match
 from .models import SourceMatch
+from .source_queue import import_source_queue
 DATA = Path(__file__).parents[1] / "data" / "matches.csv"
 class MatchRow(TypedDict):
     match_id: str; mode: str; map: str; patch: str; position: str; brawler: str; result: str
@@ -58,6 +59,22 @@ def create_app(rows: list[MatchRow] | None = None, database: str | Path | None =
             except ValueError as error: raise HTTPException(409, str(error)) from error
         if match.source_match_id in catalog: raise HTTPException(409, "source match already exists")
         catalog[match.source_match_id] = match; return match
+    @api.post("/v1/source-matches/import")
+    def import_sources(path: str) -> dict[str, int]:
+        if database is None: raise HTTPException(422, "database is required for imports")
+        return {"imported": import_source_queue(path, database)}
+
+    @api.patch("/v1/source-matches/{source_match_id}", response_model=SourceMatch)
+    def update_source_match(source_match_id: str, status: Literal["pending", "annotating", "reviewed", "rejected"] | None = None, vod_timestamp: str | None = None) -> SourceMatch:
+        if database is None: raise HTTPException(422, "database is required for updates")
+        from .catalog import connect
+        with connect(database) as db:
+            row = db.execute("SELECT * FROM source_matches WHERE source_match_id = ?", (source_match_id,)).fetchone()
+            if row is None: raise HTTPException(404, "source match not found")
+            db.execute("UPDATE source_matches SET status = COALESCE(?, status), vod_timestamp = COALESCE(?, vod_timestamp) WHERE source_match_id = ?", (status, vod_timestamp, source_match_id))
+            row = db.execute("SELECT * FROM source_matches WHERE source_match_id = ?", (source_match_id,)).fetchone()
+        return SourceMatch(**dict(row))
+
     @api.get("/v1/source-matches", response_model=list[SourceMatch])
     def list_source_matches(status: Literal["pending", "annotating", "reviewed", "rejected"] | None = None) -> list[SourceMatch]:
         return db_list_source_matches(status=status, database=database) if database is not None else [m for m in catalog.values() if status is None or m.status == status]
