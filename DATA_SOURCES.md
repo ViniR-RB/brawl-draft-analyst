@@ -30,3 +30,14 @@ A API oficial da Supercell não é tratada como fonte de esports, brackets ou VO
 ## Uso do Maestri
 
 Quando a fonte exigir navegação web, o Maestri pode localizar torneios, abrir VODs e registrar URLs/timestamps no catálogo. A anotação final deve continuar sendo validada contra o vídeo e não deve depender apenas de texto automatizado.
+
+## Primeira fila de coleta
+
+Fontes localizadas para catalogação, ainda sem anotar como drafts completos:
+
+- [World Finals 2025 no Liquipedia](https://liquipedia.net/brawlstars/Brawl_Stars_World_Finals/2025)
+- [BSC 2026 World Finals Day 2](https://www.youtube.com/watch?v=F-qGcKYMNPc)
+- [BSC 2026 World Finals Day 3](https://www.youtube.com/watch?v=CEEFBI6bI5w)
+- [Canal oficial Brawl Stars Esports](https://www.youtube.com/@BrawlStarsEsports/streams)
+
+Esses registros estão em `data/source_matches_seed.csv` com status `pending`. A URL é uma fonte de descoberta, não evidência de draft anotado. Antes de entrar no dataset de treino, cada partida precisa ser identificada no VOD, receber timestamp, mapa, modo, patch, bans, picks, vencedor e revisão independente.

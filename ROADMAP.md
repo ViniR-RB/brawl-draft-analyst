@@ -98,3 +98,7 @@ Próximo incremento de implementação:
 - [ ] Treinar e avaliar modelo temporal.
 - [ ] Servir modelo versionado na API.
 - [ ] Executar CI, Docker e health checks.
+
+## Fila inicial de VODs
+
+A fila inicial está em `data/source_matches_seed.csv`. Os registros foram adicionados como `pending`, sem inventar times ou drafts. A anotação só deve avançar após conferência visual do VOD.
