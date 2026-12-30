@@ -6,3 +6,8 @@ build/
 dist/
 coverage/
 *.log
+
+__pycache__/
+*.py[cod]
+
+*.egg-info/
