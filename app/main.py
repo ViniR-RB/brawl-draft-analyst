@@ -59,6 +59,15 @@ def create_app(rows: list[MatchRow] | None = None, database: str | Path | None =
             except ValueError as error: raise HTTPException(409, str(error)) from error
         if match.source_match_id in catalog: raise HTTPException(409, "source match already exists")
         catalog[match.source_match_id] = match; return match
+    @api.post("/v1/source-matches/{source_match_id}/annotation")
+    def annotate_source_match(source_match_id: str, annotation: DraftAnnotation) -> dict[str, str]:
+        if database is None: raise HTTPException(422, "database is required for annotations")
+        try:
+            save_annotation(source_match_id, annotation, database)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
+        return {"source_match_id": source_match_id, "status": "reviewed"}
+
     @api.post("/v1/source-matches/import")
     def import_sources(path: str) -> dict[str, int]:
         if database is None: raise HTTPException(422, "database is required for imports")
