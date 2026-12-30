@@ -22,14 +22,13 @@ def test_e2e_recommendation_returns_typed_contract_and_excludes_blocked():
         "/v1/recommendations",
         json={
             "map": "Canal Grande",
-            "first_pick_team": "A",
-            "my_team": "A",
+            "first_pick_team": "my_team",
+            "my_team_picks": [],
             "mode": "knockout",
             "patch": "test",
             "bans": ["Gale"],
-            "ally_picks": [],
-            "enemy_picks": [],
-            "position": "last",
+            "my_team_picks": ["Gene", "Max"],
+            "enemy_picks": ["Fang", "Cordelius"],
         },
     )
     assert response.status_code == 200
@@ -50,7 +49,7 @@ def test_e2e_invalid_position_is_rejected_before_business_logic():
 def test_e2e_missing_dataset_context_returns_clear_error():
     response = client.post(
         "/v1/recommendations",
-        json={"map": "Unknown", "first_pick_team": "A", "my_team": "A", "mode": "bounty", "patch": "test", "position": "first"},
+        json={"map": "Unknown", "first_pick_team": "my_team", "my_team_picks": [], "mode": "bounty", "patch": "test", "position": "first"},
     )
     assert response.status_code == 422
     assert "No matching" in response.json()["detail"]

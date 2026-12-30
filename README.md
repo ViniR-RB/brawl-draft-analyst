@@ -119,3 +119,7 @@ pip install -r requirements-dev.txt
 pre-commit install
 pre-commit run --all-files
 ```
+
+## Draft 2-2-1-1
+
+`POST /v1/recommendations` calcula o próximo turno automaticamente. O request recebe `map`, `first_pick_team` (`my_team` ou `enemy`), `my_team_picks`, `enemy_picks` e `bans`. A ordem é dois picks do primeiro time, dois do segundo, depois um last pick de cada time.
