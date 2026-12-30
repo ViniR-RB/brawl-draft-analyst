@@ -80,3 +80,8 @@ def create_app(rows: list[MatchRow] | None = None, database: str | Path | None =
         return db_list_source_matches(status=status, database=database) if database is not None else [m for m in catalog.values() if status is None or m.status == status]
     return api
 app = create_app()
+
+from .annotation import DraftAnnotation
+from .annotation_service import save_annotation
+
+# endpoint is registered by create_app in the next module revision
